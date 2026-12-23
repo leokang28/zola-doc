@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 616" width="1140" height="616">
+  <defs>
+    <marker id="v1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181b"/>
+    </marker>
+    <marker id="v1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+    .fig-title { font-size: 15px; font-weight: 700; fill: #09090b; }
+    .fig-sub { font-size: 11.5px; fill: #52525b; }
+    .zone-tag { font-size: 11px; font-weight: 700; fill: #18181b; letter-spacing: 0.4px; }
+    .zone-tag-b { font-size: 11px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.4px; }
+    .zone-meta { font-size: 10.5px; fill: #52525b; }
+    .node-t { font-size: 12.5px; font-weight: 700; fill: #09090b; }
+    .node-tb { font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+    .node-d { font-size: 10.8px; fill: #3f3f46; }
+    .edge-t { font-size: 10.5px; fill: #18181b; font-weight: 600; }
+    .edge-b { font-size: 10.5px; fill: #1d4ed8; font-weight: 600; }
+    .leg-t { font-size: 10.8px; fill: #27272a; }
+  </style>
+  <rect x="0" y="0" width="1140" height="616" fill="#ffffff"/>
+  <line x1="28" y1="54" x2="1112" y2="54" stroke="#18181b" stroke-width="1.2"/>
+  <text x="28" y="30" class="mono fig-title">FIG 2. 多路混合检索、三策略时效路由与置信度门控精排漏斗</text>
+  <text x="28" y="46" class="sans fig-sub">分层候选预算平衡召回率、排序精度与 CPU 延迟 · 百万级盲测 Recall@20 = 1.000 · MRR@5 = 0.958 · 精排 P50 = 140ms</text>
+  <text x="1112" y="46" text-anchor="end" class="mono fig-sub">RETRIEVAL PIPELINE / L2–L3</text>
+  <rect x="28" y="94" width="196" height="402" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="38" y="85" width="136" height="17" fill="#ffffff"/>
+  <text x="44" y="97" class="mono zone-tag">STAGE 1 · ROUTING</text>
+  <g><path d="M 42,123 L 42,195 A 84.0,7 0 0 0 210,195 L 210,123" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="126.0" cy="123" rx="84.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="126" y="148" text-anchor="middle" class="sans node-t">修订号绑定 LRU 缓存</text>
+  <text x="126" y="166" text-anchor="middle" class="sans node-d">租户 + ACL + 修订号校验</text>
+  <text x="126" y="182" text-anchor="middle" class="sans node-d">查询向量独立缓存 (300s)</text>
+  <text x="126" y="196" text-anchor="middle" class="mono node-d">MISS → 进入路由</text>
+  <rect x="42" y="224" width="168" height="132" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="126" y="246" text-anchor="middle" class="sans node-t">双语确定性时效路由</text>
+  <text x="52" y="266" class="sans node-d">A. 精确历史日 → 28h 优先窗</text>
+  <text x="52" y="283" class="sans node-d">B. 常规查询 → 衰减 + 近窗</text>
+  <text x="52" y="300" class="sans node-d">C. 模糊求新 → 7→365d 扩窗</text>
+  <text x="52" y="317" class="sans node-d">   密度自适应锚定全库</text>
+  <text x="52" y="335" class="mono node-d">0 命中自动无感回退全库</text>
+  <rect x="42" y="378" width="168" height="102" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="126" y="400" text-anchor="middle" class="sans node-t">单次编码与语义规划</text>
+  <text x="52" y="420" class="sans node-d">多探针共享 1 次 E5 编码</text>
+  <text x="52" y="437" class="sans node-d">LLM 改写与原句双路并发</text>
+  <text x="52" y="454" class="sans node-d">超时回退原句混合检索</text>
+  <text x="52" y="470" class="mono node-d">SHARED QUERY EMBED</text>
+  <line x1="126" y1="202" x2="126" y2="222" stroke="#18181b" stroke-width="1.2" marker-end="url(#v1-arr)"/>
+  <line x1="126" y1="356" x2="126" y2="376" stroke="#18181b" stroke-width="1.2" marker-end="url(#v1-arr)"/>
+  <rect x="256" y="94" width="212" height="402" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="266" y="85" width="132" height="17" fill="#ffffff"/>
+  <text x="272" y="97" class="mono zone-tag">STAGE 2 · RECALL</text>
+  <rect x="270" y="116" width="184" height="106" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="362" y="138" text-anchor="middle" class="sans node-t">BM25F 词法倒排路</text>
+  <text x="282" y="158" class="sans node-d">Tantivy 真 BM25F + 共享 IDF</text>
+  <text x="282" y="175" class="sans node-d">原生指数衰减保全 WAND 剪枝</text>
+  <text x="282" y="192" class="sans node-d">精准匹配实体 / 代码 / 专词</text>
+  <text x="282" y="210" class="mono node-d">BUDGET: Top-20 ~ 50</text>
+  <rect x="270" y="242" width="184" height="108" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="362" y="264" text-anchor="middle" class="sans node-t">Qdrant 稠密向量路</text>
+  <text x="282" y="284" class="sans node-d">e5-small 384d Cosine HNSW</text>
+  <text x="282" y="301" class="sans node-d">Int64 高低 32 位精确时点过滤</text>
+  <text x="282" y="318" class="sans node-d">全库 + 近窗并集并发召回</text>
+  <text x="282" y="336" class="mono node-d">on-disk · hnsw_ef=128</text>
+  <rect x="270" y="370" width="184" height="108" rx="2" fill="#f4f4f5" stroke="#52525b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="362" y="392" text-anchor="middle" class="sans node-t">Learned Sparse（可选）</text>
+  <text x="282" y="412" class="sans node-d">SPLADE 稀疏词项扩展模型</text>
+  <text x="282" y="429" class="sans node-d">弥补词法鸿沟与稠密实体钝感</text>
+  <text x="282" y="446" class="sans node-d">仅 GPU Profile 按需启用</text>
+  <text x="282" y="464" class="mono node-d">CPU DEFAULT: OFF</text>
+  <rect x="500" y="94" width="184" height="402" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="510" y="85" width="132" height="17" fill="#ffffff"/>
+  <text x="516" y="97" class="mono zone-tag">STAGE 3 · FUSION</text>
+  <rect x="514" y="120" width="156" height="156" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="592" y="144" text-anchor="middle" class="sans node-t">Weighted RRF 融合</text>
+  <text x="592" y="164" text-anchor="middle" class="mono node-d">Σ w_b / (60 + rank)</text>
+  <text x="592" y="182" text-anchor="middle" class="sans node-d">消除异构分数尺度漂移</text>
+  <line x1="526" y1="196" x2="658" y2="196" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="592" y="217" text-anchor="middle" class="sans node-t">BM25 Top-K 保护</text>
+  <text x="592" y="236" text-anchor="middle" class="sans node-d">防语义泛化挤出实体</text>
+  <text x="592" y="253" text-anchor="middle" class="sans node-d">高置信前列强制留池</text>
+  <rect x="514" y="310" width="156" height="164" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="592" y="334" text-anchor="middle" class="sans node-t">权威快照回表水合</text>
+  <text x="524" y="355" class="sans node-d">· 校验 DocumentHead</text>
+  <text x="524" y="373" class="sans node-d">· 剔除已删/旧版向量</text>
+  <text x="524" y="391" class="sans node-d">· 强检 ACL 与 PIT 时点</text>
+  <text x="524" y="409" class="sans node-d">· 核验修订号零漂移</text>
+  <line x1="526" y1="424" x2="658" y2="424" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="592" y="446" text-anchor="middle" class="mono node-d">OUTPUT: Top-20 Pool</text>
+  <text x="592" y="462" text-anchor="middle" class="sans node-d">交付干净候选集</text>
+  <line x1="592" y1="276" x2="592" y2="308" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <rect x="716" y="94" width="202" height="402" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="724" y="85" width="166" height="17" fill="#ffffff"/>
+  <text x="730" y="97" class="mono zone-tag-b">STAGE 4 · GATE/RERANK</text>
+  <rect x="730" y="116" width="174" height="96" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="817" y="138" text-anchor="middle" class="sans node-tb">置信度门控判定</text>
+  <text x="740" y="158" class="sans node-d">1. BM25 #1 == Dense #1 同块</text>
+  <text x="740" y="175" class="sans node-d">2. 跨文档次优分差 ≥4~5%</text>
+  <text x="740" y="192" class="sans node-d">3. 或高负载 ≥90% / 熔断降级</text>
+  <rect x="730" y="240" width="174" height="72" rx="2" fill="#f4f4f5" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="817" y="261" text-anchor="middle" class="sans node-tb">满足门控：跳过精排</text>
+  <text x="740" y="280" class="sans node-d">新闻盲测跳过 ~51% 请求</text>
+  <text x="740" y="296" class="mono node-d">P50 140ms · 零精排开销</text>
+  <rect x="730" y="340" width="174" height="140" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="817" y="362" text-anchor="middle" class="sans node-t">存在分歧：交叉精排</text>
+  <text x="740" y="382" class="sans node-d">· 仅取头部 Top-8 控制耗时</text>
+  <text x="740" y="399" class="sans node-d">· 注入 [Title &gt; Section]</text>
+  <text x="740" y="416" class="sans node-d">· UTF-8 二分截断 ≤512 tok</text>
+  <text x="740" y="433" class="mono node-d">bge-reranker-base Logit</text>
+  <text x="740" y="451" class="sans node-d">· 9~20 尾部无损拼接回池</text>
+  <text x="740" y="468" class="mono node-d">PRESERVE Recall@20</text>
+  <line x1="817" y1="212" x2="817" y2="238" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#v1-arr-blue)"/>
+  <text x="826" y="229" class="mono edge-b">SKIP</text>
+  <path d="M 754 212 L 754 224 L 722 224 L 722 406 L 728 406" fill="none" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <rect x="950" y="94" width="162" height="402" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="958" y="85" width="142" height="17" fill="#ffffff"/>
+  <text x="963" y="97" class="mono zone-tag">STAGE 5 · DELIVERY</text>
+  <rect x="962" y="116" width="138" height="162" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="1031" y="139" text-anchor="middle" class="sans node-t">去重与多样性</text>
+  <text x="972" y="160" class="sans node-d">· 跨版本族折叠(3%)</text>
+  <text x="972" y="178" class="sans node-d">· Shingle 去转载</text>
+  <text x="972" y="196" class="sans node-d">· 同文仅比正文</text>
+  <text x="972" y="214" class="sans node-d">· MMR(λ=0.80)</text>
+  <text x="972" y="232" class="sans node-d">· 文档级分散化</text>
+  <text x="972" y="254" class="mono node-d">DEDUP + DIVERSE</text>
+  <rect x="962" y="310" width="138" height="164" rx="2" fill="#f4f4f5" stroke="#18181b" stroke-width="1.5"/>
+  <text x="1031" y="334" text-anchor="middle" class="sans node-t">最终证据交付</text>
+  <text x="972" y="355" class="sans node-d">· Small-to-Big</text>
+  <text x="972" y="373" class="sans node-d">· 源文本前后扩窗</text>
+  <text x="972" y="391" class="sans node-d">· 逐字节偏移核验</text>
+  <text x="972" y="409" class="sans node-d">· 交付 Top-5 证据</text>
+  <line x1="972" y1="424" x2="1090" y2="424" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="1031" y="446" text-anchor="middle" class="mono node-d">WRITE CACHE</text>
+  <text x="1031" y="462" text-anchor="middle" class="sans node-d">仅存 Complete 态</text>
+  <line x1="1031" y1="278" x2="1031" y2="308" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <path d="M 210 290 L 240 290" fill="none" stroke="#18181b" stroke-width="1.3"/>
+  <path d="M 210 426 L 240 426" fill="none" stroke="#18181b" stroke-width="1.3"/>
+  <path d="M 240 169 L 240 426" fill="none" stroke="#18181b" stroke-width="1.3"/>
+  <line x1="240" y1="169" x2="268" y2="169" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <line x1="240" y1="296" x2="268" y2="296" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <line x1="240" y1="424" x2="268" y2="424" stroke="#52525b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <line x1="454" y1="169" x2="484" y2="169" stroke="#18181b" stroke-width="1.3"/>
+  <line x1="454" y1="296" x2="484" y2="296" stroke="#18181b" stroke-width="1.3"/>
+  <line x1="454" y1="424" x2="484" y2="424" stroke="#52525b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="484" y1="169" x2="484" y2="424" stroke="#18181b" stroke-width="1.3"/>
+  <line x1="484" y1="196" x2="512" y2="196" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <path d="M 670 392 L 698 392 L 698 164 L 728 164" fill="none" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <path d="M 904 276 L 930 276 L 930 176 L 960 176" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#v1-arr-blue)"/>
+  <path d="M 904 406 L 938 406 L 938 214 L 960 214" fill="none" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <path d="M 192 119 L 192 72 L 1126 72 L 1126 392 L 1102 392" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <rect x="424" y="63" width="292" height="17" fill="#ffffff"/>
+  <text x="570" y="75" text-anchor="middle" class="mono edge-b">CACHE HIT FAST-PATH · 修订号匹配 &lt;1ms 直返</text>
+  <rect x="28" y="518" width="1084" height="74" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2"/>
+  <rect x="40" y="509" width="256" height="17" fill="#ffffff"/>
+  <text x="46" y="521" class="mono zone-tag">OFFLINE EVAL · 离线基准与回归校验</text>
+  <text x="46" y="548" class="sans edge-t">指标闭环：Recall@20（召回上限） · EvRecall@5（入窗率） · MRR@5 / nDCG@5（排序精度） · SpanRecall@5（字节完整度）</text>
+  <text x="46" y="572" class="sans node-d">四道审计门禁：① 双端修订号快照冻结校验  ② 源文本逐字节偏移核验  ③ limit=5 vs limit=20 前缀单调性审计  ④ 截断日后 Unseen Holdout 盲测</text>
+</svg>

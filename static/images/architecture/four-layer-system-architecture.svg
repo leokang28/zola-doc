@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 710" width="1140" height="710">
+  <defs>
+    <marker id="v1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181b"/>
+    </marker>
+    <marker id="v1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+    .fig-title { font-size: 15px; font-weight: 700; fill: #09090b; }
+    .fig-sub { font-size: 11.5px; fill: #52525b; }
+    .zone-tag { font-size: 11px; font-weight: 700; fill: #18181b; letter-spacing: 0.4px; }
+    .zone-tag-b { font-size: 11px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.4px; }
+    .zone-meta { font-size: 10.5px; fill: #52525b; }
+    .node-t { font-size: 12.5px; font-weight: 700; fill: #09090b; }
+    .node-tb { font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+    .node-d { font-size: 10.8px; fill: #3f3f46; }
+    .edge-t { font-size: 10.5px; fill: #18181b; font-weight: 600; }
+    .edge-b { font-size: 10.5px; fill: #1d4ed8; font-weight: 600; }
+    .leg-t { font-size: 10.8px; fill: #27272a; }
+  </style>
+  <rect x="0" y="0" width="1140" height="710" fill="#ffffff"/>
+  <line x1="28" y1="54" x2="1112" y2="54" stroke="#18181b" stroke-width="1.2"/>
+  <text x="28" y="30" class="mono fig-title">FIG 1. 四层协作系统拓扑与数据流架构</text>
+  <text x="28" y="46" class="sans fig-sub">独立进程部署 · HTTP / SSE 契约解耦 · 严格 Point-in-Time 时点隔离</text>
+  <text x="1112" y="46" text-anchor="end" class="mono fig-sub">SYSTEM TOPOLOGY / L1–L4</text>
+  <rect x="28" y="74" width="1084" height="162" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="40" y="65" width="236" height="18" fill="#ffffff"/>
+  <text x="46" y="78" class="mono zone-tag">L4 · DECISION &amp; REVIEW TERMINAL</text>
+  <text x="1100" y="93" text-anchor="end" class="mono zone-meta">Rust/Axum · 内嵌 SPA · 盘后零同步模型延迟</text>
+  <g><path d="M 48,115 L 48,185 A 76.0,7 0 0 0 200,185 L 200,115" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="124.0" cy="115" rx="76.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="124" y="144" text-anchor="middle" class="sans node-t">结构化行情数仓</text>
+  <text x="124" y="162" text-anchor="middle" class="sans node-d">只读复权 K 线 / 概念</text>
+  <text x="124" y="177" text-anchor="middle" class="mono node-d">READ-ONLY SQL</text>
+  <rect x="240" y="108" width="202" height="84" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="341" y="133" text-anchor="middle" class="sans node-t">微结构与主线热度引擎</text>
+  <text x="341" y="152" text-anchor="middle" class="sans node-d">盘面结构 90% + 催化 10%</text>
+  <text x="341" y="168" text-anchor="middle" class="sans node-d">封板质量 · 排雷 · 家族去重</text>
+  <text x="341" y="183" text-anchor="middle" class="mono node-d">PIT 样本外记分卡</text>
+  <g><path d="M 480,115 L 480,185 A 87.0,7 0 0 0 654,185 L 654,115" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="567.0" cy="115" rx="87.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="567" y="142" text-anchor="middle" class="sans node-t">Append-Only 简报库</text>
+  <text x="567" y="159" text-anchor="middle" class="sans node-d">触发器禁改删 · SHA-256</text>
+  <text x="567" y="175" text-anchor="middle" class="sans node-d">预物化增强结果落盘</text>
+  <rect x="692" y="108" width="150" height="84" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="767" y="134" text-anchor="middle" class="sans node-t">内嵌 SPA 终端</text>
+  <text x="767" y="153" text-anchor="middle" class="sans node-d">每日复盘 / 轮动矩阵</text>
+  <text x="767" y="169" text-anchor="middle" class="sans node-d">两阶段 SQL · 缓存</text>
+  <text x="767" y="184" text-anchor="middle" class="sans node-d">交互式相似催化查询</text>
+  <rect x="880" y="108" width="212" height="84" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="986" y="133" text-anchor="middle" class="sans node-t">异步语义增强守护进程</text>
+  <text x="986" y="152" text-anchor="middle" class="sans node-d">L1 亚毫秒规则 + L2 门控调用</text>
+  <text x="986" y="168" text-anchor="middle" class="sans node-d">安全护栏 · 故障自动降级</text>
+  <text x="986" y="183" text-anchor="middle" class="mono node-d">CURSOR WORKER</text>
+  <line x1="200" y1="150" x2="238" y2="150" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <line x1="442" y1="150" x2="478" y2="150" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <line x1="654" y1="150" x2="690" y2="150" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <path d="M 960 192 L 960 214 L 567 214 L 567 194" fill="none" stroke="#18181b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <rect x="652" y="206" width="110" height="15" fill="#fafafa"/>
+  <text x="707" y="217" text-anchor="middle" class="sans edge-t">异步预物化写入</text>
+  <line x1="28" y1="268" x2="1112" y2="268" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="330" y="258" width="376" height="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="518" y="272" text-anchor="middle" class="mono edge-b">ANTI-CORRUPTION BOUNDARY · HTTP / SSE ONLY</text>
+  <rect x="28" y="306" width="720" height="208" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="40" y="297" width="248" height="18" fill="#ffffff"/>
+  <text x="46" y="310" class="mono zone-tag">L3 · KNOWLEDGE &amp; MODEL PLATFORM</text>
+  <text x="736" y="324" text-anchor="end" class="mono zone-meta">Rust/Axum · 在线/离线信号量隔离</text>
+  <rect x="48" y="334" width="184" height="72" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="140" y="355" text-anchor="middle" class="sans node-t">本地 TEI 模型栈</text>
+  <text x="140" y="373" text-anchor="middle" class="mono node-d">e5-small (384d) ONNX</text>
+  <text x="140" y="388" text-anchor="middle" class="mono node-d">bge-reranker (Top-8)</text>
+  <text x="140" y="401" text-anchor="middle" class="sans node-d">进程内分词 · 可选 SPLADE</text>
+  <rect x="250" y="334" width="152" height="72" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="326" y="355" text-anchor="middle" class="sans node-t">外部通用 LLM</text>
+  <text x="326" y="373" text-anchor="middle" class="sans node-d">低频门控按需调用</text>
+  <text x="326" y="388" text-anchor="middle" class="sans node-d">规划 / /v2/extract</text>
+  <text x="326" y="401" text-anchor="middle" class="sans node-d">主备容灾 · 自修复</text>
+  <rect x="444" y="334" width="284" height="72" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="586" y="355" text-anchor="middle" class="sans node-t">混合检索与时效规划服务</text>
+  <text x="586" y="373" text-anchor="middle" class="sans node-d">BM25F + Dense · Weighted RRF · 门控精排</text>
+  <text x="586" y="388" text-anchor="middle" class="sans node-d">三策略时效路由 · 修订号绑定缓存</text>
+  <text x="586" y="401" text-anchor="middle" class="mono node-d">HTTP /v2/search · /rerank · /extract</text>
+  <g><path d="M 126,437 L 126,495 A 124.0,7 0 0 0 374,495 L 374,437" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="250.0" cy="437" rx="124.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="250" y="462" text-anchor="middle" class="sans node-t">Qdrant 向量库 (on-disk HNSW)</text>
+  <text x="250" y="479" text-anchor="middle" class="mono node-d">m=16 · ef=128 · Int64 时点过滤</text>
+  <text x="250" y="494" text-anchor="middle" class="sans node-d">分块稠密向量存储与过滤召回</text>
+  <rect x="444" y="432" width="284" height="70" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="586" y="454" text-anchor="middle" class="sans node-t">异步索引投影器与 CDC 消费</text>
+  <text x="586" y="472" text-anchor="middle" class="sans node-d">确定性分词分块 · 双维动态分批</text>
+  <text x="586" y="488" text-anchor="middle" class="sans node-d">UUIDv8 幂等键 · 租约断点续传与清扫</text>
+  <line x1="444" y1="362" x2="404" y2="362" stroke="#18181b" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#v1-arr)"/>
+  <path d="M 468 406 L 468 416 L 166 416 L 166 408" fill="none" stroke="#18181b" stroke-width="1.2" marker-end="url(#v1-arr)"/>
+  <path d="M 444 388 L 418 388 L 418 452 L 376 452" fill="none" stroke="#18181b" stroke-width="1.2" marker-end="url(#v1-arr)"/>
+  <line x1="444" y1="476" x2="376" y2="476" stroke="#18181b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <path d="M 496 432 L 496 423 L 110 423 L 110 408" fill="none" stroke="#18181b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <rect x="796" y="306" width="316" height="208" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="808" y="297" width="194" height="18" fill="#ffffff"/>
+  <text x="814" y="310" class="mono zone-tag">L1 · INGESTION &amp; EVENT BUS</text>
+  <text x="1100" y="324" text-anchor="end" class="mono zone-meta">零中间件 · 独立逻辑库</text>
+  <rect x="816" y="334" width="276" height="72" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="954" y="356" text-anchor="middle" class="sans node-t">多模爬虫调度与租约治理</text>
+  <text x="954" y="374" text-anchor="middle" class="sans node-d">Live (30s) · 滚动对账 · 空闲回填</text>
+  <text x="954" y="390" text-anchor="middle" class="mono node-d">SKIP LOCKED + fence_no · 指数退避</text>
+  <g><path d="M 816,435 L 816,495 A 138.0,7 0 0 0 1092,495 L 1092,435" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="954.0" cy="435" rx="138.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="954" y="461" text-anchor="middle" class="sans node-t">独立 PG 采集库 + 窄 Outbox</text>
+  <text x="954" y="478" text-anchor="middle" class="mono node-d">content_hash 去重 · LISTEN/NOTIFY</text>
+  <text x="954" y="493" text-anchor="middle" class="sans node-d">资讯事件流 + 公开概念图谱增量同步</text>
+  <line x1="954" y1="406" x2="954" y2="426" stroke="#18181b" stroke-width="1.3" marker-end="url(#v1-arr)"/>
+  <rect x="28" y="554" width="720" height="132" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="40" y="545" width="234" height="18" fill="#ffffff"/>
+  <text x="46" y="558" class="mono zone-tag">L2 · FULL-TEXT SEARCH ENGINE</text>
+  <text x="736" y="572" text-anchor="end" class="mono zone-meta">Rust/Hyper · PG 写源 + Tantivy mmap</text>
+  <rect x="48" y="586" width="286" height="82" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="191" y="610" text-anchor="middle" class="sans node-t">Tantivy 磁盘倒排索引 (mmap)</text>
+  <text x="191" y="628" text-anchor="middle" class="sans node-d">流式中文分词 · 真 BM25F 跨字段打分</text>
+  <text x="191" y="644" text-anchor="middle" class="sans node-d">原生衰减 + Block-Max WAND · ACL 隔离</text>
+  <text x="191" y="659" text-anchor="middle" class="mono node-d">Shadow Generation 原子发布</text>
+  <g><path d="M 472,593 L 472,661 A 128.0,7 0 0 0 728,661 L 728,593" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="600.0" cy="593" rx="128.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="600" y="620" text-anchor="middle" class="sans node-t">PostgreSQL 权威文档库</text>
+  <text x="600" y="637" text-anchor="middle" class="sans node-d">单写主锁 · SHA-256 幂等回执</text>
+  <text x="600" y="653" text-anchor="middle" class="sans node-d">乐观锁墓碑 · 触发器合并变更</text>
+  <line x1="472" y1="627" x2="336" y2="627" stroke="#18181b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <text x="404" y="618" text-anchor="middle" class="mono edge-t">MVCC Spool</text>
+  <text x="404" y="642" text-anchor="middle" class="sans node-d">硬链接复用段</text>
+  <rect x="796" y="554" width="316" height="132" rx="2" fill="#ffffff" stroke="#a1a1aa" stroke-width="1"/>
+  <text x="812" y="576" class="mono zone-tag">LEGEND / 协议图例</text>
+  <line x1="812" y1="584" x2="1096" y2="584" stroke="#e4e4e7" stroke-width="1"/>
+  <line x1="814" y1="602" x2="856" y2="602" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <text x="868" y="606" class="sans leg-t">同步调用（HTTP API / 只读 SQL）</text>
+  <line x1="814" y1="624" x2="856" y2="624" stroke="#18181b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#v1-arr)"/>
+  <text x="868" y="628" class="sans leg-t">异步流转（Outbox SSE / 后台投影）</text>
+  <line x1="814" y1="646" x2="856" y2="646" stroke="#1d4ed8" stroke-width="1.4" marker-start="url(#v1-arr-blue)" marker-end="url(#v1-arr-blue)"/>
+  <text x="868" y="650" class="sans leg-t">跨防腐层契约交互（严格隔离）</text>
+  <g><path d="M 818,661.5 L 818,674.5 A 17.0,3.5 0 0 0 852,674.5 L 852,661.5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.1"/><ellipse cx="835.0" cy="661.5" rx="17.0" ry="3.5" fill="#f4f4f5" stroke="#18181b" stroke-width="1.1"/></g>
+  <text x="868" y="672" class="sans leg-t">圆柱体 = 持久化存储 / 索引底座</text>
+  <line x1="816" y1="467" x2="730" y2="467" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <rect x="752" y="446" width="42" height="16" fill="#ffffff"/>
+  <text x="773" y="458" text-anchor="middle" class="mono edge-b">① SSE</text>
+  <line x1="1016" y1="306" x2="1016" y2="194" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <rect x="928" y="241" width="176" height="18" fill="#ffffff"/>
+  <text x="1016" y="254" text-anchor="middle" class="sans edge-b">② 游标轮询 / 时间窗</text>
+  <path d="M 767 194 L 767 288 L 500 288 L 500 332" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-start="url(#v1-arr-blue)" marker-end="url(#v1-arr-blue)"/>
+  <path d="M 904 194 L 904 288 L 767 288" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-start="url(#v1-arr-blue)"/>
+  <rect x="650" y="241" width="234" height="18" fill="#ffffff"/>
+  <text x="767" y="254" text-anchor="middle" class="sans edge-b">③ 重排 · 查重 · /v2/extract · 相似检索</text>
+  <line x1="600" y1="502" x2="600" y2="584" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <rect x="524" y="524" width="152" height="18" fill="#ffffff"/>
+  <text x="600" y="537" text-anchor="middle" class="sans edge-t">④ 幂等批写 / 墓碑</text>
+  <path d="M 444 400 L 402 400 L 402 540 L 298 540 L 298 584" fill="none" stroke="#18181b" stroke-width="1.4" marker-start="url(#v1-arr)" marker-end="url(#v1-arr)"/>
+  <rect x="274" y="519" width="122" height="17" fill="#ffffff"/>
+  <text x="335" y="531" text-anchor="middle" class="sans edge-t">⑤ BM25F 召回/水合</text>
+</svg>

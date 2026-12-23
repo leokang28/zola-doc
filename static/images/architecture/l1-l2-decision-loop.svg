@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 686" width="1140" height="686">
+  <defs>
+    <marker id="v1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181b"/>
+    </marker>
+    <marker id="v1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+    .fig-title { font-size: 15px; font-weight: 700; fill: #09090b; }
+    .fig-sub { font-size: 11.5px; fill: #52525b; }
+    .zone-tag { font-size: 11px; font-weight: 700; fill: #18181b; letter-spacing: 0.4px; }
+    .zone-tag-b { font-size: 11px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.4px; }
+    .zone-meta { font-size: 10.5px; fill: #52525b; }
+    .node-t { font-size: 12.5px; font-weight: 700; fill: #09090b; }
+    .node-tb { font-size: 12.5px; font-weight: 700; fill: #1d4ed8; }
+    .node-d { font-size: 10.8px; fill: #3f3f46; }
+    .edge-t { font-size: 10.5px; fill: #18181b; font-weight: 600; }
+    .edge-b { font-size: 10.5px; fill: #1d4ed8; font-weight: 600; }
+    .leg-t { font-size: 10.8px; fill: #27272a; }
+  </style>
+  <rect x="0" y="0" width="1140" height="686" fill="#ffffff"/>
+  <line x1="28" y1="54" x2="1112" y2="54" stroke="#18181b" stroke-width="1.2"/>
+  <text x="28" y="30" class="mono fig-title">FIG 3. L1 确定性规则与 L2 异步语义增强的双轨协作闭环</text>
+  <text x="28" y="46" class="sans fig-sub">规则定下限 · 模型补盲区 · 安全护栏控边界 · 盘后零同步推理延迟 · 全量样本外 PIT 闭环验证</text>
+  <text x="1112" y="46" text-anchor="end" class="mono fig-sub">DECISION LOOP / L4</text>
+  <g><path d="M 28,79 L 28,133 A 126.0,7 0 0 0 280,133 L 280,79" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="154.0" cy="79" rx="126.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="154" y="103" text-anchor="middle" class="sans node-t">上游实时资讯 CDC Outbox</text>
+  <text x="154" y="121" text-anchor="middle" class="mono node-d">PERSISTENT CURSOR · 断点续传</text>
+  <line x1="280" y1="106" x2="328" y2="106" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <rect x="330" y="76" width="782" height="60" rx="2" fill="#fafafa" stroke="#18181b" stroke-width="1.3"/>
+  <text x="346" y="100" class="sans node-t">异步语义增强守护进程（每 15s 批拉 · 落盘成功后再推进水位）</text>
+  <text x="346" y="120" class="sans node-d">分流策略：100% 快讯必经左轨 L1 确定性基线；仅 ~15%~20% 高价值快讯经预算门控放行至右轨 L2 语义增强</text>
+  <line x1="390" y1="136" x2="390" y2="174" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <text x="400" y="159" class="mono edge-t">100% 全量执行</text>
+  <line x1="848" y1="136" x2="848" y2="174" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <text x="858" y="159" class="mono edge-b">~15%~20% 门控放行</text>
+  <rect x="28" y="176" width="524" height="188" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="40" y="167" width="290" height="17" fill="#ffffff"/>
+  <text x="46" y="179" class="mono zone-tag">TRACK A · L1 DETERMINISTIC (&lt;0.5ms)</text>
+  <text x="540" y="194" text-anchor="end" class="mono zone-meta">零外部依赖 · 永不不可用</text>
+  <rect x="44" y="206" width="238" height="142" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="163" y="228" text-anchor="middle" class="sans node-t">实体与概念词典直配</text>
+  <text x="56" y="249" class="sans node-d">· 2 字符前缀哈希索引（无正则）</text>
+  <text x="56" y="267" class="sans node-d">· 精确映射细粒度概念与股票实体</text>
+  <text x="56" y="285" class="sans node-d">· 单条命中板块封顶防泛化噪声</text>
+  <text x="56" y="303" class="sans node-d">· 屏蔽研报转述与通用词误匹配</text>
+  <text x="56" y="321" class="sans node-d">· 外部服务宕机时无感兜底基线</text>
+  <text x="56" y="338" class="mono node-d">PREFIX HASH MATCHER</text>
+  <rect x="298" y="206" width="238" height="142" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="417" y="228" text-anchor="middle" class="sans node-t">四阶段权威度分层引擎</text>
+  <text x="310" y="249" class="sans node-d">1. 优先拦截拼盘摘要 / 软催化</text>
+  <text x="310" y="267" class="sans node-d">2. 标注客观澄清 / 监管风险标签</text>
+  <text x="310" y="285" class="sans node-d">3. 主语槽位判 T1 / T2 / T3 层级</text>
+  <text x="310" y="303" class="sans node-d">4. 礼节性表态降级 · A 级正提权</text>
+  <text x="310" y="321" class="sans node-d">5. 1/√N 稀释 + 边际递减聚合</text>
+  <text x="310" y="338" class="mono node-d">AUTHORITY TIER ENGINE</text>
+  <rect x="584" y="176" width="528" height="188" rx="2" fill="#fafafa" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="596" y="167" width="246" height="17" fill="#ffffff"/>
+  <text x="602" y="179" class="mono zone-tag-b">TRACK B · L2 GATED SEMANTIC</text>
+  <text x="1100" y="194" text-anchor="end" class="mono zone-meta">经防腐层调 L3 · 超时回退 L1</text>
+  <rect x="600" y="206" width="240" height="142" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="720" y="228" text-anchor="middle" class="sans node-t">知识平台混合语义重排</text>
+  <text x="612" y="249" class="sans node-d">· 跳过摘要/短标题/超 48h 回溯</text>
+  <text x="612" y="267" class="sans node-d">· hybrid-rerank-v2 捕获隐性催化</text>
+  <text x="612" y="285" class="sans node-d">· 限定命中板块内重排成分股</text>
+  <text x="612" y="303" class="sans node-d">· Logit 门控 + Sigmoid 校准</text>
+  <text x="612" y="321" class="sans node-d">· 每轮算力封顶（≤60 次/周期）</text>
+  <text x="612" y="338" class="mono node-d">HTTP /v2/rerank</text>
+  <rect x="856" y="206" width="240" height="142" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="976" y="228" text-anchor="middle" class="sans node-t">30 日查重 + /v2/extract 抽取</text>
+  <text x="868" y="249" class="sans node-d">· 严格 PIT 查重 (t &lt; pub - 1s)</text>
+  <text x="868" y="267" class="sans node-d">· 无 LLM 识别重复旧闻并折减权重</text>
+  <text x="868" y="285" class="sans node-d">· 领域无关 /v2/extract (T=0.0)</text>
+  <text x="868" y="303" class="sans node-d">· JSON Schema 校验层级/久期</text>
+  <text x="868" y="321" class="sans node-d">· 异常降级回 L1，绝不卡游标</text>
+  <text x="868" y="338" class="mono node-d">HTTP /v2/search · /extract</text>
+  <line x1="290" y1="364" x2="290" y2="394" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <line x1="720" y1="364" x2="720" y2="394" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#v1-arr-blue)"/>
+  <rect x="28" y="396" width="760" height="80" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="44" y="420" class="sans node-tb">L1 确定性安全护栏（对 L2 模型输出施加不可绕过的硬边界）</text>
+  <text x="44" y="441" class="sans node-d">护栏 ① 禁止模型将 L1 拼盘摘要提权为顶层政策  ·  护栏 ② 禁止擦除客观澄清 / 监管风险标签</text>
+  <text x="44" y="460" class="sans node-d">护栏 ③ 风险标签保留正基线（不粗暴归零）  ·  完整记录规则/模型版本与降级溯源字段</text>
+  <line x1="788" y1="436" x2="836" y2="436" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <text x="812" y="427" text-anchor="middle" class="sans edge-t">落盘</text>
+  <g><path d="M 838,403 L 838,469 A 137.0,7 0 0 0 1112,469 L 1112,403" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="975.0" cy="403" rx="137.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="975" y="429" text-anchor="middle" class="sans node-t">本地 news_enrichment 表</text>
+  <text x="975" y="448" text-anchor="middle" class="sans node-d">预物化概念关联 · 新颖度 · 政策层级</text>
+  <text x="975" y="464" text-anchor="middle" class="mono node-d">MATERIALIZED · 0ms INFERENCE</text>
+  <rect x="28" y="526" width="1084" height="140" rx="2" fill="#fafafa" stroke="#52525b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="40" y="517" width="286" height="17" fill="#ffffff"/>
+  <text x="46" y="529" class="mono zone-tag">POST-CLOSE DECISION &amp; PIT VERIFICATION</text>
+  <text x="1100" y="544" text-anchor="end" class="mono zone-meta">盘面结构 90% + 规则/语义催化 10% → 不可变封存 → 样本外验证</text>
+  <rect x="44" y="552" width="320" height="98" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="58" y="574" class="sans node-t">1. 多源确定性联动计算</text>
+  <text x="58" y="594" class="sans node-d">· 日线 + 高信号分钟线微结构（首封/回封/炸板）</text>
+  <text x="58" y="611" class="sans node-d">· 主线五维热度 · 跨日政策衰减背书（半衰期 5d）</text>
+  <text x="58" y="628" class="sans node-d">· 板块排雷 · 主线家族去重 · 暗线 3 日记忆</text>
+  <text x="58" y="643" class="mono node-d">MARKET 90% + CATALYST 10%</text>
+  <line x1="364" y1="601" x2="404" y2="601" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <g><path d="M 406,559 L 406,643 A 162.0,7 0 0 0 730,643 L 730,559" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/><ellipse cx="568.0" cy="559" rx="162.0" ry="7" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/></g>
+  <text x="568" y="582" text-anchor="middle" class="sans node-t">2. Append-Only 封存与低延迟读层</text>
+  <text x="422" y="602" class="sans node-d">· DB 触发器禁改删 + SHA-256 不可变封存</text>
+  <text x="422" y="619" class="sans node-d">· 内联投影 + 两阶段 SQL 规避 TOAST 解压</text>
+  <text x="422" y="636" class="sans node-d">· 版本化缓存 · 毫秒级响应复盘与轮动看板</text>
+  <line x1="730" y1="601" x2="770" y2="601" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <rect x="772" y="552" width="324" height="98" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.4"/>
+  <text x="786" y="574" class="sans node-t">3. 严格 PIT 样本外记分卡</text>
+  <text x="786" y="594" class="sans node-d">· 仅用 T 日封存快照评估 T+1~T+3 复权真实收益</text>
+  <text x="786" y="611" class="sans node-d">· 100% 保留失败与大面样本 · 小样本自动警示</text>
+  <text x="786" y="628" class="sans node-d">· 全周期多切片回归，验证规则泛化防过拟合</text>
+  <text x="786" y="643" class="mono node-d">STRICT POINT-IN-TIME SCORECARD</text>
+  <path d="M 975 476 L 975 498 L 348 498 L 348 550" fill="none" stroke="#18181b" stroke-width="1.4" marker-end="url(#v1-arr)"/>
+  <rect x="476" y="489" width="380" height="17" fill="#ffffff"/>
+  <text x="666" y="501" text-anchor="middle" class="sans edge-t">盘后 21:00 定时任务：本地纯内存 JOIN · 0ms 同步模型延迟</text>
+</svg>

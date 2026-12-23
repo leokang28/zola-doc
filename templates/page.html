@@ -29,6 +29,37 @@
 {% endblock %}
 
 {% block content %}
+{% set trimmed_content = page.content | trim_start %}
+{% set has_leading_h1 = trimmed_content is starting_with(pat="<h1") and page.toc | length == 1 and page.toc[0].level == 1 %}
+{% if has_leading_h1 %}
+  {% set leading_h1_title = page.toc[0].title %}
+  {% set content_parts = trimmed_content | split(pat="</h1>") %}
+  {% set body_content = content_parts[1:] | join(sep="</h1>") %}
+  {% set toc_items = page.toc[0].children %}
+{% else %}
+  {% set leading_h1_title = "" %}
+  {% set body_content = page.content %}
+  {% set toc_items = page.toc %}
+{% endif %}
+
+{% set resolved_subtitle = page.extra.subtitle | default(value="") %}
+{% if not resolved_subtitle and leading_h1_title and leading_h1_title != page.title %}
+  {% set chapter_suffix = "- " ~ page.title %}
+  {% set colon_prefix_cn = page.title ~ "：" %}
+  {% set colon_prefix_en = page.title ~ ": " %}
+  {% if leading_h1_title is ending_with(pat=chapter_suffix) %}
+    {% set resolved_subtitle = "" %}
+  {% elif leading_h1_title is starting_with(pat=colon_prefix_cn) %}
+    {% set sub_parts = leading_h1_title | split(pat=colon_prefix_cn) %}
+    {% set resolved_subtitle = sub_parts[1:] | join(sep=colon_prefix_cn) %}
+  {% elif leading_h1_title is starting_with(pat=colon_prefix_en) %}
+    {% set sub_parts = leading_h1_title | split(pat=colon_prefix_en) %}
+    {% set resolved_subtitle = sub_parts[1:] | join(sep=colon_prefix_en) %}
+  {% else %}
+    {% set resolved_subtitle = leading_h1_title %}
+  {% endif %}
+{% endif %}
+
 <article class="post">
   <header class="post-header">
     {% if page.date and page.extra.display_published | default(value=true) %}
@@ -44,13 +75,16 @@
     {% endif %}
 
     <h1>{{ page.title }}</h1>
+    {% if resolved_subtitle %}
+    <p class="post-subtitle">{{ resolved_subtitle }}</p>
+    {% endif %}
   </header>
 
-  {% if page.extra.toc and page.toc %}
+  {% if page.extra.toc and toc_items | length > 0 %}
   <div class="toc-container">
     <h2>Table of content</h2>
     <ul>
-      {% for h1 in page.toc %}
+      {% for h1 in toc_items %}
       <li>
         <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
         {% if h1.children %}
@@ -67,7 +101,7 @@
   {% endif %}
 
   <div class="post-content">
-    {{ page.content | safe }}
+    {{ body_content | safe }}
   </div>
 
   {% if page.taxonomies.tags %}
@@ -78,4 +112,336 @@
   </footer>
   {% endif %}
 </article>
+
+<dialog id="img-lightbox" class="img-lightbox" aria-label="图片放大预览">
+  <div class="img-lightbox-bar">
+    <span class="img-lightbox-caption" id="img-lightbox-caption"></span>
+    <div class="img-lightbox-actions">
+      <button type="button" class="img-lightbox-btn" data-lb-action="out" title="缩小 (-)" aria-label="缩小">−</button>
+      <button type="button" class="img-lightbox-btn img-lightbox-zoom-label" data-lb-action="reset" id="img-lightbox-zoom" title="重置为适应窗口 (0)" aria-label="重置缩放">100%</button>
+      <button type="button" class="img-lightbox-btn" data-lb-action="in" title="放大 (+)" aria-label="放大">+</button>
+      <button type="button" class="img-lightbox-btn img-lightbox-close" data-lb-action="close" title="关闭 (Esc)" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="img-lightbox-stage" id="img-lightbox-stage">
+    <img class="img-lightbox-img" id="img-lightbox-img" alt="">
+    <span class="img-lightbox-hint">滚轮缩放 · 拖拽平移 · 双击切换 2× · Esc 关闭</span>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    document.querySelectorAll(".post-content table").forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains("table-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    var dialog = document.getElementById("img-lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    var stage = document.getElementById("img-lightbox-stage");
+    var lbImg = document.getElementById("img-lightbox-img");
+    var captionEl = document.getElementById("img-lightbox-caption");
+    var zoomEl = document.getElementById("img-lightbox-zoom");
+
+    var MIN_SCALE = 0.5;
+    var MAX_SCALE = 4.0;
+    var scale = 1;
+    var tx = 0;
+    var ty = 0;
+    var fitWidth = 0;
+    var activeSource = null;
+
+    var dragging = false;
+    var dragMoved = false;
+    var dragPointerId = null;
+    var startX = 0;
+    var startY = 0;
+    var startTx = 0;
+    var startTy = 0;
+    var backdropDown = false;
+    var closing = false;
+    var closeTimer = null;
+    var openRaf1 = null;
+    var openRaf2 = null;
+
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function cancelPendingOpen() {
+      if (openRaf1) {
+        cancelAnimationFrame(openRaf1);
+        openRaf1 = null;
+      }
+      if (openRaf2) {
+        cancelAnimationFrame(openRaf2);
+        openRaf2 = null;
+      }
+    }
+
+    function cancelPendingClose() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      closing = false;
+    }
+
+    function finishClose() {
+      cancelPendingOpen();
+      cancelPendingClose();
+      dialog.classList.remove("is-open");
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+
+    function closeLightbox() {
+      if (!dialog.open || closing) return;
+      cancelPendingOpen();
+      if (prefersReducedMotion()) {
+        finishClose();
+        return;
+      }
+      closing = true;
+      dialog.classList.remove("is-open");
+      closeTimer = setTimeout(finishClose, 260);
+    }
+
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function computeFitWidth() {
+      var sw = Math.max(120, stage.clientWidth - 48);
+      var sh = Math.max(120, stage.clientHeight - 48);
+      var nw = lbImg.naturalWidth || (activeSource && (activeSource.naturalWidth || activeSource.clientWidth)) || sw;
+      var nh = lbImg.naturalHeight || (activeSource && (activeSource.naturalHeight || activeSource.clientHeight)) || sh;
+      var ratio = nw / Math.max(1, nh);
+      fitWidth = Math.max(80, Math.min(sw, sh * ratio));
+    }
+
+    function render() {
+      if (fitWidth > 0) {
+        lbImg.style.width = Math.round(fitWidth * scale) + "px";
+        lbImg.style.height = "auto";
+      }
+      lbImg.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px)";
+      zoomEl.textContent = Math.round(scale * 100) + "%";
+    }
+
+    function resetView() {
+      computeFitWidth();
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      render();
+    }
+
+    function zoomAt(nextScale, clientX, clientY) {
+      var clamped = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+      if (Math.abs(clamped - scale) < 0.001) return;
+
+      var rect = stage.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var px = typeof clientX === "number" ? clientX : cx;
+      var py = typeof clientY === "number" ? clientY : cy;
+
+      var factor = clamped / scale;
+      var dx = px - (cx + tx);
+      var dy = py - (cy + ty);
+      tx = tx - dx * (factor - 1);
+      ty = ty - dy * (factor - 1);
+      scale = clamped;
+      render();
+    }
+
+    function openLightbox(sourceImg) {
+      cancelPendingOpen();
+      cancelPendingClose();
+      activeSource = sourceImg;
+      var src = sourceImg.currentSrc || sourceImg.src;
+      var label = sourceImg.getAttribute("alt") || sourceImg.getAttribute("title") || "";
+      captionEl.textContent = label;
+      lbImg.alt = label;
+      lbImg.style.width = "";
+      lbImg.style.transform = "";
+
+      var revealed = false;
+      function reveal() {
+        if (revealed || !dialog.open || closing) return;
+        revealed = true;
+        if (prefersReducedMotion()) {
+          dialog.classList.add("is-open");
+          return;
+        }
+        openRaf1 = requestAnimationFrame(function () {
+          openRaf1 = null;
+          openRaf2 = requestAnimationFrame(function () {
+            openRaf2 = null;
+            if (dialog.open && !closing) {
+              dialog.classList.add("is-open");
+            }
+          });
+        });
+      }
+
+      var onReady = function () {
+        if (!dialog.open) return;
+        resetView();
+        reveal();
+      };
+
+      lbImg.onload = onReady;
+      lbImg.onerror = reveal;
+      lbImg.src = src;
+
+      if (!dialog.open) {
+        dialog.classList.remove("is-open");
+        dialog.showModal();
+      }
+      if (lbImg.complete) {
+        onReady();
+      } else {
+        reveal();
+      }
+    }
+
+    var images = document.querySelectorAll(".post-content img:not(.no-zoom)");
+    images.forEach(function (img) {
+      if (img.closest("a")) return;
+      if (!img.getAttribute("title")) {
+        img.setAttribute("title", "点击放大查看");
+      }
+      img.addEventListener("click", function () {
+        openLightbox(img);
+      });
+    });
+
+    dialog.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-lb-action]");
+      if (btn) {
+        var action = btn.getAttribute("data-lb-action");
+        if (action === "in") zoomAt(scale * 1.25);
+        else if (action === "out") zoomAt(scale / 1.25);
+        else if (action === "reset") resetView();
+        else if (action === "close") closeLightbox();
+        return;
+      }
+      if (backdropDown && e.target === dialog && !dragMoved) {
+        closeLightbox();
+      }
+      backdropDown = false;
+    });
+
+    dialog.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeLightbox();
+    });
+
+    dialog.addEventListener("transitionend", function (e) {
+      if (closing && e.target === dialog && e.propertyName === "opacity") {
+        finishClose();
+      }
+    });
+
+    dialog.addEventListener("pointerdown", function (e) {
+      backdropDown = e.target === dialog;
+    });
+
+    dialog.addEventListener("wheel", function (e) {
+      if (!stage.contains(e.target)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var step = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      zoomAt(scale * step, e.clientX, e.clientY);
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", function (e) {
+      if (scale < 1.5) {
+        zoomAt(2.0, e.clientX, e.clientY);
+      } else {
+        resetView();
+      }
+    });
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true;
+      dragMoved = false;
+      dragPointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTx = tx;
+      startTy = ty;
+      stage.classList.add("is-dragging");
+      if (stage.setPointerCapture) {
+        stage.setPointerCapture(e.pointerId);
+      }
+    });
+
+    stage.addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        dragMoved = true;
+      }
+      tx = startTx + dx;
+      ty = startTy + dy;
+      render();
+    });
+
+    function endDrag(e) {
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      dragging = false;
+      dragPointerId = null;
+      stage.classList.remove("is-dragging");
+      if (stage.releasePointerCapture && stage.hasPointerCapture && stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    document.addEventListener("keydown", function (e) {
+      if (!dialog.open) return;
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        zoomAt(scale * 1.25);
+      } else if (e.key === "-" || e.key === "_") {
+        e.preventDefault();
+        zoomAt(scale / 1.25);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        resetView();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (!dialog.open) return;
+      computeFitWidth();
+      render();
+    });
+
+    dialog.addEventListener("close", function () {
+      cancelPendingClose();
+      dialog.classList.remove("is-open");
+      dragging = false;
+      dragMoved = false;
+      backdropDown = false;
+      stage.classList.remove("is-dragging");
+    });
+  })();
+</script>
 {% endblock %}
