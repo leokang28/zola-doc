@@ -6,8 +6,8 @@ template = "about.html"
 [extra]
 name = "康胜利"
 handle = "ksleo"
-role = "Software Engineer · Full-Stack"
-tagline = "7+ 年软件研发经验，深耕 Web 前端与工程化，字节跳动时期起涉足 Node.js/RPC 服务端，近年持续拓展 Rust 后端、PostgreSQL 调优及检索/RAG 工程实践。"
+role = "Software Engineer · Full-Stack & AI Engineering"
+tagline = "7+ 年软件研发经验，深耕 Web 前端与工程化，具备 Node.js / Rust 后端与 PostgreSQL 实战能力；重度 Coding Agent 实践者，专注检索、RAG 与 AI 应用的工程化边界落地。"
 experience = "7+ Years (2018–Present)"
 education = "杭州电子科技大学 · 网络工程 本科 (2014–2018)"
 env = "Arch Linux · TypeScript · Rust · PG 18"
@@ -17,9 +17,10 @@ github = "https://github.com/leokang28"
 
 ## 专业技能
 
-- **熟练掌握**：TypeScript / JavaScript、React、Vue 2/3、Node.js（Koa / NestJS）、微前端架构、Hybrid 性能优化、Webpack / Vite / Rollup 工程化与工具链开发
-- **后端与数据**：Rust（Tokio / Hyper / Axum）、PostgreSQL（索引调优、MVCC / 触发器治理、事务并发控制）、MongoDB、GraphQL、RPC 服务设计与拆分
-- **检索与工程实践**：基于 Tantivy / Qdrant 的全文与混合检索落地（BM25F、WAND、RRF 融合、本地 ONNX 推理调度）、Docker Compose、Nginx、Prometheus 可观测性、Arch Linux 日常开发
+- **前端与工程化**：TypeScript / JavaScript、React、Vue 2/3、微前端架构、Hybrid 性能优化、Webpack / Vite / Rollup、可视化低代码编辑器与 SDK / 代码生成工具链
+- **后端与存储**：Rust（Tokio / Hyper / Axum）、Node.js（Koa / NestJS）、PostgreSQL（索引调优、MVCC / 触发器治理、事务并发控制）、MongoDB、GraphQL、RPC 服务设计
+- **AI 与检索工程**：RAG 系统架构与模型分工设计、本地 ONNX 推理调度（E5 / BGE-Reranker）、LLM 结构化输出约束与引用校验、Tantivy / Qdrant 混合检索（BM25F / WAND / RRF）
+- **AI-Native 研发与运维**：重度使用 Coding Agent 协作完成跨栈开发、深度代码审计与回归测试闭环（以 RFC 规格、自动化单测和基准压测约束 AI 产出）；Docker Compose、Nginx、Prometheus、Arch Linux
 
 ---
 
@@ -55,32 +56,32 @@ github = "https://github.com/leokang28"
 
 ## 个人工程项目
 
-### 1. `search-engine-rs` — 通用全文检索服务
+### 1. `knowledge-platform` — 多语料混合检索与 RAG 服务
+> **技术栈**：`Rust` · `Axum` · `PostgreSQL 18` · `Qdrant` · `ONNX TEI` · `LLM` · `SSE`
+
+面向多语料场景的混合检索与问答服务，整合词法召回、本地向量/精排推理与外部大模型能力，重点解决“低算力下的精度与延迟平衡”及“AI 输出可控性”问题。
+
+- **AI 功能分层定位与确定性护栏**：明确划分模型职责——高频编码与精排下沉本地轻量 ONNX 模型（`E5-small` + `BGE-reranker`），外部 LLM 仅负责低频语义查询规划、严格 JSON Schema 结构化抽取（`temperature=0`）与带引用问答；通过确定性引用白名单、单次有界修复、Keep-Better CRAG 自修复、中文安全 PII 脱敏与间接提示词注入防护约束模型幻觉与合规风险。
+- **纯 CPU 算力下的召回与延迟权衡**：压测定位本地 Cross-Encoder 批处理延迟拐点，落地 Weighted RRF + Top-8 头部精排 + 置信度门控跳过，跳过 **`51.2%`** 高置信请求并将精排 P50 从 `4.7s` 压至 **`140 ms`**；构建独立盲测 Holdout 集与自动化忠实度评测门禁，实测 **`Recall@20 = 1.000`、`MRR@5 = 0.958`**。
+- **89 万文档零重算迁移与真流式交付**：设计跨集合向量搬运复用 **91.6 万**既有向量（0 次重算回退），排查解决 60s 游标过期、长连接 EOF 重试及行触发器单事务膨胀（88 万行切流从 >2 小时压至 **`18 秒`**）；落地真 Token 级三阶段 SSE 流式输出（含尾部校验事件）与 Small-to-Big 父章节扩展。
+
+### 2. `search-engine-rs` — 通用全文检索服务
 > **技术栈**：`Rust` · `Tokio / Hyper` · `PostgreSQL 18` · `Tantivy 0.27` · `原生 SPA` · `Prometheus`
 
-基于 PostgreSQL 18（权威存储）与 Tantivy（本地倒排投影）构建的独立全文检索服务，以 HTTP + RBAC 方式供多个上游业务复用，并内置零构建依赖的 Web 调试与监控控制台。
+基于 PostgreSQL 18（权威存储）与 Tantivy（本地倒排投影）构建的独立全文检索服务，以 HTTP + RBAC 方式供上游知识平台等系统复用，并内置零构建依赖的 Web 调试与监控控制台。
 
-- **存储与查询分离**：使用 PostgreSQL 单写主锁与乐观锁保证写入与幂等一致性，后台通过短事务 MVCC 导出 + 硬链接影子代际原子切换发布倒排索引，并支持基于内容哈希的增量只读副本同步。
-- **检索排序与性能调优**：在 Tantivy 之上扩展实现 BM25F、Block-Max WAND 剪枝、时间衰减与段级 LRU 过滤缓存，排查修复了 `f32` 上界累加精度误差及单字块跳越死代码；在 355 万文档真实语料上，热查询延迟稳定在 **`4.6–8.6 ms`**，Gzip 压缩减少 **`76%`** 传输体积。
-- **百万级数据库与并发问题治理**：通过 `EXPLAIN ANALYZE` 定位行级计数器触发器导致的百倍热行更新膨胀及宽行 TOAST 误读，改用 PG 18 语句级过渡表触发器并按需读取大字段（查重行宽缩小 **`11.8×`**、延迟减半）；按“先读请求体再占并发槽”重构准入路径，补齐 Keep-Alive 优雅停机、别名权限隔离与恶意输入防 DoS 防护。
-
-### 2. `knowledge-platform` — 多语料混合检索与 RAG 服务
-> **技术栈**：`Rust` · `Axum` · `PostgreSQL 18` · `Qdrant` · `ONNX TEI` · `SSE`
-
-构建在 `search-engine-rs` 与 Qdrant 之上的多语料混合检索与问答服务，整合词法召回、本地向量编码、交叉编码精排与结构化流式问答。
-
-- **89 万文档零重算 Schema 迁移**：针对 CPU 环境下全量重算向量耗时数十小时的痛点，设计跨集合向量搬运流程直接复用 **91.6 万**既有向量（0 次重算回退）；排查并解决了 60s 游标过期、长连接 EOF 重试及行触发器单事务膨胀问题，将 88 万行单事务切流耗时从预计 >2 小时压至 **`18 秒`**。
-- **CPU 算力下的召回与延迟权衡**：压测定位本地 `bge-reranker` 的批处理延迟拐点，落地 Weighted RRF + Top-8 头部精排 + 置信度门控跳过，跳过 **`51.2%`** 高置信请求，将 CPU 精排 P50 从 `4.7s` 压至 **`140 ms`**，盲测集达到 **`Recall@20 = 1.000`、`MRR@5 = 0.958`**。
-- **工程细节与交付护栏**：落地三策略时效检索、双路文档折叠、真 Token 级 SSE 流式输出与确定性引用校验，排查修复了中文正则 `\b` 脱敏失效、同文档多块误去重及装饰器漏转发等边界缺陷。
+- **存储查询分离与检索调优**：使用 PostgreSQL 单写主锁与乐观锁保障写入与幂等一致性，后台经短事务 MVCC 导出与硬链接影子代际原子发布倒排索引；在 Tantivy 上扩展 BM25F、Block-Max WAND 剪枝、时间衰减与段级 LRU 过滤缓存，排查修复 `f32` 上界精度误差与单字块跳越死代码，355 万文档热查询稳定在 **`4.6–8.6 ms`**，Gzip 压缩减少 **`76%`** 体积。
+- **百万级数据库与并发问题治理**：通过 `EXPLAIN ANALYZE` 定位行级计数器触发器引发的百倍热行写放大及宽行 TOAST 误读，改用 PG 18 语句级过渡表触发器并剥离非必要大字段（查重行宽缩小 **`11.8×`**、延迟减半）；按“先读请求体再占并发槽”重构准入路径，补齐 Keep-Alive 优雅停机、别名权限隔离与 DoS 防护。
+- **AI-Native 规范与审计工作流实践**：深度借助 Coding Agent，以语言无关 RFC 规格文档、对抗性复现用例、Clippy 零告警及冷/热实测基准作为强校验门禁，系统化完成跨模块缺陷排查、重构与永久回归测试沉淀。
 
 ### 3. `dx` — 实时资讯聚合与复盘分析终端
 > **技术栈**：`Rust (Axum)` · `TypeScript` · `PostgreSQL` · `内嵌 SPA`
 
-面向个人日常使用的全栈资讯采集与盘后复盘应用，调用上述知识平台做异步语义增强。
+面向个人日常使用的全栈资讯采集与盘后复盘应用，消费实时事件流并异步接入上述知识平台做语义增强。
 
-- **轻量事件流采集**：用 PostgreSQL 事务性 Outbox + `LISTEN/NOTIFY` + 分布式租约与内容哈希去重实现增量采集推送，在单机规模下省去额外消息队列的部署与一致性维护成本。
-- **规则与模型解耦降级**：主复盘流程依赖确定性规则与本地预物化数据，语义增强完全异步执行；上游检索或模型服务异常时自动优雅降级，不影响日常复盘使用。
-- **查询性能与轻量交付**：采用两阶段 SQL + 内联摘要列避开大体积 JSONB TOAST 解压，结合 `tokio::join!` 并发查询与版本化内存缓存实现毫秒级看板加载；前端资源直接内嵌进单一二进制文件部署。
+- **AI 在业务决策中的合理边界**：拒绝用黑盒大模型直接替代业务判断，采用“**确定性规则定下限 + 异步 AI 语义增强补盲区**”的解耦设计——盘后主流程完全基于本地预物化数据零同步模型延迟运行，仅由异步守护进程调用语义检索补齐静态词典漏识别的隐性关联，模型故障自动优雅降级，并通过严格时点样本外回测定量验证实际增益。
+- **轻量事件流采集**：基于 PostgreSQL 事务性 Outbox + `LISTEN/NOTIFY` + 分布式租约与内容哈希去重实现增量采集推送，在单机规模下省去额外消息队列的运维与双写一致性负担。
+- **全栈查询性能与单二进制交付**：采用两阶段 SQL + 内联摘要列避开 GB 级 JSONB TOAST 解压，结合 `tokio::join!` 并发查询与版本化内存缓存实现毫秒级看板加载；前端资源直接内嵌进单一二进制文件部署。
 
 ---
 
