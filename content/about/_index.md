@@ -1,120 +1,91 @@
 +++
 title = "About"
-description = "康胜利（ksleo）— 软件工程师 / 全栈与系统工程师简历：7+ 年 Web 工程、高并发前端、Node.js/Rust 后端、PostgreSQL 18、全文检索引擎与 RAG 基础设施实战"
+description = "康胜利（ksleo）— 软件工程师 / 全栈工程师简历"
 template = "about.html"
 
 [extra]
 name = "康胜利"
 handle = "ksleo"
-role = "Software Engineer · Full-Stack & Systems"
-tagline = "7+ 年工程经验，从高并发前端与低代码生态起步，经由 Node.js/RPC 服务端开发纵深演进至 Rust 系统级后端、PostgreSQL 18 存储治理、自研全文检索引擎与百万级 RAG 知识基础设施。"
+role = "Software Engineer · Full-Stack"
+tagline = "7+ 年软件研发经验，深耕 Web 前端与工程化，字节跳动时期起涉足 Node.js/RPC 服务端，近年持续拓展 Rust 后端、PostgreSQL 调优及检索/RAG 工程实践。"
 experience = "7+ Years (2018–Present)"
 education = "杭州电子科技大学 · 网络工程 本科 (2014–2018)"
-env = "Arch Linux · Rust · TypeScript · PG 18"
+env = "Arch Linux · TypeScript · Rust · PG 18"
 email = "leokang2828@gmail.com"
 github = "https://github.com/leokang28"
 +++
 
-## 01 // PROFILE
+## 专业技能
 
-- **定位**：**软件工程师 / 全栈工程师（偏基础设施、检索与数据密集型应用）**。具备从浏览器渲染性能、微前端/低代码工具链，到高并发后端服务、数据库事务优化与搜索引擎内核的端到端交付能力。
-- **工程演进轨迹**：早期深耕 React/Vue/微前端与低代码编辑器；在**字节跳动**时期切入 Node.js/Koa/RPC 服务端研发、物料 SDK 工程化与千万～亿级 PV Hybrid 性能治理；近阶段系统性向 **Rust + PostgreSQL 18 + 倒排/向量检索** 纵深拓展，独立构建并运行了三层渐进式叠加的百万级真实系统。
-- **工程习惯**：信奉**先定不变量与契约边界、再谈性能调优**；重实证压测（`EXPLAIN (ANALYZE, BUFFERS)`、冷/热基准、盲测 Holdout 与对抗复现），拒绝“能跑就行”的黑盒堆砌。全部系统设计与踩坑复盘均公开沉淀于本站 [Archive](/archive) 与 [#Troubleshooting](/tags/troubleshooting/)。
-
----
-
-## 02 // TECH STACK
-
-| 维度 | 核心技术栈与实战深度 |
-| :--- | :--- |
-| **编程语言** | **TypeScript / JavaScript**（7 年主力）、**Rust**（系统级后端/检索引擎/异步并发）、**SQL**（PG 18 调优）、**C++**、**Python**（压测/运维自动化） |
-| **后端与存储** | **Tokio / Hyper / Axum**、**Node.js / Koa / NestJS**、**PostgreSQL 18**（MVCC、Advisory Lock、过渡表触发器、`SKIP LOCKED`、PITR、TOAST 治理）、**Tantivy**、**Qdrant (HNSW)**、MongoDB、GraphQL / RPC |
-| **检索与 AI 工程** | **BM25 / BM25F**、**Block-Max WAND**、多路混合召回（Weighted RRF + Cross-Encoder 精排）、本地 ONNX/TEI 推理调度、ACL 先验 IDF 隔离、Transactional Outbox CDC、真 Token 级 SSE 流式协议 |
-| **前端与工具链** | **React**、**Vue 2/3**、**Micro-Frontends**、**Hybrid App 离线化**、Vite / Webpack / Rollup、可视化低代码画布与物料 SDK、零构建依赖内嵌 SPA、代码生成 CLI |
-| **系统与运维** | **Arch Linux**、Docker / Docker Compose（最小权限加固）、Nginx（TLS / `upstream keepalive` / Gzip）、Prometheus & W3C `traceparent` 可观测性、Linux 沙箱（`bwrap` / `rlimit`） |
+- **熟练掌握**：TypeScript / JavaScript、React、Vue 2/3、Node.js（Koa / NestJS）、微前端架构、Hybrid 性能优化、Webpack / Vite / Rollup 工程化与工具链开发
+- **后端与数据**：Rust（Tokio / Hyper / Axum）、PostgreSQL（索引调优、MVCC / 触发器治理、事务并发控制）、MongoDB、GraphQL、RPC 服务设计与拆分
+- **检索与工程实践**：基于 Tantivy / Qdrant 的全文与混合检索落地（BM25F、WAND、RRF 融合、本地 ONNX 推理调度）、Docker Compose、Nginx、Prometheus 可观测性、Arch Linux 日常开发
 
 ---
 
-## 03 // PROGRESSIVE SYSTEMS ARCHITECTURE（三层渐进式自研体系）
+## 工作经历
 
-围绕真实百万级中文实时资讯与多版本技术文档语料，按**“通用底座 → 知识中枢 → 业务闭环”**三层渐进式叠加构建，各层独立部署、严守纯 HTTP / RBAC / 事务 Outbox 边界，零跨库直连：
+### 深圳松鹅科技有限公司 · 前端开发工程师
+> `2025.03 – 至今` · `TypeScript` · `React / Vue` · `流媒体 SaaS`
 
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Layer 3 · dx                    实时资讯语义增强与盘后决策复盘终端           │
-│           Rust (Axum) + 内嵌 SPA + PG 精简 4 表 · L1 规则(90%) + L2 语义(10%) │
-│           严格 Point-in-Time 样本外记分卡 · 盘后零同步模型延迟              │
-├────────────────────────────────────────────────────────────────────────────┤
-│ Layer 2 · knowledge-platform    多语料混合检索 RAG 与本地模型平台           │
-│           Rust (Axum) + Qdrant (HNSW) + PG 18 + 本地 TEI (ONNX)            │
-│           89 万文档零重算 v3 切流 · 门控精排 P50 140ms · 真 Token SSE/CRAG  │
-├────────────────────────────────────────────────────────────────────────────┤
-│ Layer 1 · search-engine-rs      独立共享通用全文检索引擎（权威存储+倒排投影） │
-│           Rust (Tokio/Hyper) + PostgreSQL 18 + Tantivy 0.27 + 内嵌 Console │
-│           723 万行实库 · BM25F/WAND 热查 4.6ms · 增量副本 · 10 份独立 RFC   │
-└────────────────────────────────────────────────────────────────────────────┘
-```
+- 主导流媒体 SaaS 平台核心**媒体资源管理系统**研发，完成大文件上传、多源网盘导入及电子节目单（EPG）管理等核心模块交付。
+- 设计并落地**影片元数据自动匹配流程**，将元数据处理耗时缩短 **30%**，同时将匹配准确率提升至 **99%**。
+- 主导直播流管理模块优化，引入**实时预览能力**，缩短直播流调试排查链路，改善端侧观看体验。
 
-### Layer 1 · `search-engine-rs` — 独立共享通用全文检索引擎
-> **Stack**: `Rust` · `Tokio / Hyper` · `PostgreSQL 18` · `Tantivy 0.27` · `Zero-Build SPA` · `Prometheus`
+### 奇安信 · 前端开发工程师
+> `2024.01 – 2024.10` · `Vue 2/3` · `React` · `Webpack / Vite` · `微前端`
 
-- **CQRS 存储与不可变发布架构**：以 PostgreSQL 18 为唯一事务权威（单写主 Advisory Lock、乐观锁 `if_version` 与 24h 幂等回执），Tantivy 仅作可随时重建的磁盘 mmap 投影；通过短事务 MVCC Spool 导出、多集合并发发布池与硬链接 CoW Shadow Generation 实现毫秒级原子切换，并支持基于内容哈希的增量无状态只读副本（`serve-replica`）。
-- **检索内核与百万级实测性能**：自研 Robertson-Zaragoza **BM25F**、真多词块级 **Block-Max WAND**（`f64` 累加精度 + $(0, 1]$ 原生时间衰减不变性）、段级字节有界 LRU 过滤位图缓存与多租户 **ACL 先验 IDF 隔离**；在 **355 万活跃文档（723 万总行）**现网实库上，BM25F + WAND 冷查 `46.6 ms`、热查 **`4.6–8.6 ms`**，响应 Gzip 体积缩减 `76%`。
-- **深度审计与生产级治理**：针对 723 万行实库上线 PG 18 `FOR EACH STATEMENT` 过渡表触发器消除 100× 热行写放大、纯写路径剥离 TOAST `source_json` 降低行宽 `11.8×`、`mget` 流式预算控内存；全链路补齐 Body-Before-Permit 准入、Keep-Alive 优雅排空、XML/Unicode DoS 防护、内嵌零外链四视图 Search Console 及 10 份语言无关 RFC 规范。
-- **架构与排障沉淀**：[内核演进与独立服务化](@/blog/29-search-engine-ranking-kernel-standalone-and-observability.md) · [PG18 存储避坑录](@/blog/31-pitfalls-postgresql-storage-and-migration.md) · [并发与安全避坑录](@/blog/33-pitfalls-rust-concurrency-security-and-ops.md)
+- 基于微前端架构主导**数据系统中台**核心业务研发，保持团队最高提交贡献度，冒烟测试通过率 **90%+**，线上零故障交付。
+- 解决外部存量系统接入微前端框架后的 Webpack 构建适配、路由改造与全局公共能力抽离等历史遗留问题，推进多系统 UI 改造与集成。
+- 开发团队提效工具（特殊交付场景的源码打包替代方案、API 代码自动生成工具），减少重复开发与人工交付差错。
 
-### Layer 2 · `knowledge-platform` — 多语料混合检索 RAG 与本地模型平台
-> **Stack**: `Rust` · `Axum` · `PostgreSQL 18` · `Qdrant` · `ONNX TEI (E5 / BGE-Reranker)` · `SSE`
-
-- **百万级零重算 Schema v3 平滑切流**：在 `search-engine-rs` 之上叠加 Qdrant 磁盘优先 HNSW 向量投影（Int64 高低 32 位精确时间戳过滤）、`FOR UPDATE SKIP LOCKED` 异步作业与 `DocumentIr` 解析分块解耦；独立设计并执行 **5 语料 89.2 万文档 / 93.4 万分块**的零重算全量切流（跨集合搬运复用 `91.6 万` 向量，0 次重算回退；单事务内临时禁行触发器将 88.2 万行切流从 >2 小时压至 **`18 秒`**）。
-- **检索质量与纯 CPU 算力平衡**：构建 `BM25F + Dense` Weighted RRF 融合（BM25 Top-K 保护）、三策略时效路由（28h 精确日窗 / 原生衰减 / 密度自适应扩窗）、双路引擎级文档折叠与置信度门控选择性精排；成功规避 CPU Cross-Encoder 批处理悬崖，跳过 `51.2%` 高置信请求并将精排 P50 从 `4.7s` 压至 **`140 ms`**，Unseen Holdout 达 **`Recall@20 = 1.000`、`MRR@5 = 0.958`**。
-- **生产 RAG 协议与合规护栏**：落地真 Token 级三阶段 SSE 流式问答、有界 CRAG 低分自修复、Small-to-Big 父章节扩展、`PATCH /metadata` 零重算向量快路径，以及中文边界安全 PII 脱敏、防间接提示词注入与确定性引用白名单校验。
-- **架构与排障沉淀**：[v3 零重算切流与引擎对齐](@/blog/30-knowledge-platform-v3-cutover-zero-reembed-and-engine-alignment.md) · [检索质量优化](@/blog/27-realtime-cdc-ingestion-and-retrieval-quality-optimization.md) · [检索与排序避坑录](@/blog/32-pitfalls-search-ranking-wand-and-rag-retrieval.md)
-
-### Layer 3 · `dx` — 实时资讯事件流、语义增强与决策复盘终端
-> **Stack**: `Rust (Axum)` · `TypeScript (Native HTTP)` · `PostgreSQL` · `Embedded SPA`
-
-- **可靠事件流与双轨协作**：上游以无消息队列的轻量采集服务通过 PostgreSQL 事务性 Outbox + `LISTEN/NOTIFY` + `fence_no` 分布式租约与 `content_hash` 写抑制输出增量事件流；业务决策层遵循“**90% 确定性规则定下限 + 10% L2 异步语义增强补盲区**”，盘后复盘零同步模型依赖，上游异常自动优雅降级。
-- **严格 PIT 验证与全栈性能优化**：内置严格时点一致（Point-in-Time）的跨 4 年样本外信号记分卡，杜绝未来函数；后端以两阶段 SQL + 内联投影列避开数 GB JSONB TOAST 解压、`tokio::join!` 四路并发扇出与版本化内存缓存实现毫秒级复盘透视；前端零外部依赖直接内嵌进单一 Rust 二进制交付。
-- **架构沉淀**：[从采集到决策：四层协作实时资讯与检索系统架构](@/blog/28-end-to-end-intelligence-system-architecture.md)
-
----
-
-## 04 // WORK EXPERIENCE
-
-### 深圳松鹅科技有限公司 · 全栈 / 前端开发工程师
-> `2025.03 – 至今` · `TypeScript` · `React / Vue` · `Media SaaS` · `Metadata Pipeline`
-
-- 主导流媒体 SaaS 平台核心**媒体资源管理系统**架构与研发，覆盖大文件分片上传、多源网盘导入与电子节目单（EPG）全生命周期管理。
-- 设计并实施**影片元数据自动匹配机制**，将人工元数据处理耗时缩短 **30%**，同时将匹配准确率提升至 **99%**。
-- 主导直播流管理模块体验与工程优化，引入**实时流预览能力**，显著缩短直播流联调排查路径并提升终端观看体验。
-
-### 奇安信 · 高级前端 / 工程化开发工程师
-> `2024.01 – 2024.10` · `Vue 2/3` · `React` · `Webpack` · `Vite` · `Micro-Frontends`
-
-- 主导数据中台**微前端业务体系**核心研发，保持团队最高代码提交贡献度，交付冒烟测试通过率 **90%+**、线上环境零故障。
-- 负责核心业务需求拆解、跨系统 UI 集成改造与交付风险管控，系统性解决外部存量应用接入微前端后的 Webpack 构建适配、路由冲突隔离及全局公共能力抽离等历史遗留难题。
-- 自主研发工程提效工具链（覆盖特殊私有化场景的源码包交付替代方案与 API 接口代码自动生成工具），显著减少人工重复劳动与交付操作差错。
-
-### 字节跳动 · 前端 / 全栈开发工程师
+### 字节跳动 · 前端开发工程师（前端 + Node.js 服务端）
 > `2021.03 – 2023.07` · `React` · `Node.js` · `Koa` · `MongoDB` · `RPC` · `Hybrid App`
 
-- **活动管理中台服务端开发（Node.js / RPC）**：承接低代码平台活动管理中台的 **Node.js (Koa) 服务与 RPC 接口**设计与迭代重构，参与核心实体表/关系表建模、服务拆分与性能调优，并保障海外业务数据安全合规接入。
-- **低代码物料生态 SDK**：独立研发并持续演进低代码物料开发 **Node.js SDK**，打通模板生成、本地联调、发布校验与版本管控全流程，成功支撑 **100+ 官方物料组件**与 **3,000+ 业务线组件**的规模化生产。
-- **千万～亿级 PV Hybrid 活动工程**：作为项目负责人主导抖音直播大型定制活动研发；通过 App 容器离线资源精细拆包、流量削峰与首屏数据预加载策略，将 iOS / Android **P75 FMP 优化至 ~1s**，并沉淀离线化拆包、性能压测与线上监控 SOP 供团队复用。
+- **低代码平台服务端与 SDK**：负责活动管理中台的 **Node.js（Koa）与 RPC 服务**开发、迭代与重构，参与实体表/关系表设计、服务拆分及海外业务数据安全接入；主导研发低代码物料开发 **Node.js SDK**（模板生成、调试、发布与版本管理），支撑 **100+ 官方组件**与 **3,000+ 业务组件**生产。
+- **高并发 Hybrid 活动应用**：作为项目负责人主导抖音直播**千万～亿级 PV** 定制活动研发；通过 App 容器离线资源拆包、流量削峰与首屏数据预加载，将 iOS / Android **P75 FMP 优化至 1s 左右**，并输出离线化拆包、性能优化与监控 SOP 文档。
 
 ### 惟崛匠心科技 · 前端开发工程师
 > `2018.10 – 2020.01` · `React` · `Node.js` · `NestJS` · `GraphQL` · `React-Apollo`
 
-- 参与 Alivia 企业中后台核心业务（SKU 管理、订单流、批量设备 SN 生成与扫码枪出入库系统），接触 NestJS 与 GraphQL 全栈接口协作。
-- **0→1 独立搭建可视化活动页低代码编辑器**：负责技术调研、画布组件协议与数据结构抽象、图片/文本/视频可视化拖拽编排及静态产物生成全链路实现。
+- 参与 Alivia 企业中后台开发（商品 SKU、订单、批量设备 SN 生成及扫码枪出入库管理），配合 NestJS 与 GraphQL 完成前后端联调交付。
+- **0→1 独立搭建活动页可视化低代码编辑器**：完成技术调研、画布数据结构抽象、图文/视频组件拖拽编排及静态活动页生成。
 
 ---
 
-## 05 // EDUCATION & PUBLIC WRITING
+## 个人工程项目
 
-- **教育背景**：**杭州电子科技大学** · 网络工程（本科，`2014 – 2018`）
-- **技术写作**：在本站持续记录系统架构、底层原理与生产排障实录（累计 30+ 篇长文）：
-  - [Search & RAG Engineering 系列归档](/archive) — 覆盖倒排引擎、百万级向量投影、混合检索、CDC 与生产加固
-  - [#Troubleshooting 避坑手册合集](/tags/troubleshooting/) — 覆盖 PostgreSQL 写放大与迁移、WAND 剪枝与排序、Rust 高并发与纵深安全
-  - [#Rust 语言与底层笔记](/tags/rust/) & [#Machine Learning 基础推导](/tags/machine-learning/)
+> 业余持续探索并落地到实际日常使用的全栈与后端工程项目，涵盖全文检索、混合 RAG 与实时资讯分析三个递进场景（技术复盘见本站 [Archive](/archive) 与 [#Troubleshooting](/tags/troubleshooting/)）。
+
+### 1. `search-engine-rs` — 通用全文检索服务
+> **技术栈**：`Rust` · `Tokio / Hyper` · `PostgreSQL 18` · `Tantivy 0.27` · `原生 SPA` · `Prometheus`
+
+基于 PostgreSQL 18（权威存储）与 Tantivy（本地倒排投影）构建的独立全文检索服务，以 HTTP + RBAC 方式供多个上游业务复用，并内置零构建依赖的 Web 调试与监控控制台。
+
+- **存储与查询分离**：使用 PostgreSQL 单写主锁与乐观锁保证写入与幂等一致性，后台通过短事务 MVCC 导出 + 硬链接影子代际原子切换发布倒排索引，并支持基于内容哈希的增量只读副本同步。
+- **检索排序与性能调优**：在 Tantivy 之上扩展实现 BM25F、Block-Max WAND 剪枝、时间衰减与段级 LRU 过滤缓存，排查修复了 `f32` 上界累加精度误差及单字块跳越死代码；在 355 万文档真实语料上，热查询延迟稳定在 **`4.6–8.6 ms`**，Gzip 压缩减少 **`76%`** 传输体积。
+- **百万级数据库与并发问题治理**：通过 `EXPLAIN ANALYZE` 定位行级计数器触发器导致的百倍热行更新膨胀及宽行 TOAST 误读，改用 PG 18 语句级过渡表触发器并按需读取大字段（查重行宽缩小 **`11.8×`**、延迟减半）；按“先读请求体再占并发槽”重构准入路径，补齐 Keep-Alive 优雅停机、别名权限隔离与恶意输入防 DoS 防护。
+
+### 2. `knowledge-platform` — 多语料混合检索与 RAG 服务
+> **技术栈**：`Rust` · `Axum` · `PostgreSQL 18` · `Qdrant` · `ONNX TEI` · `SSE`
+
+构建在 `search-engine-rs` 与 Qdrant 之上的多语料混合检索与问答服务，整合词法召回、本地向量编码、交叉编码精排与结构化流式问答。
+
+- **89 万文档零重算 Schema 迁移**：针对 CPU 环境下全量重算向量耗时数十小时的痛点，设计跨集合向量搬运流程直接复用 **91.6 万**既有向量（0 次重算回退）；排查并解决了 60s 游标过期、长连接 EOF 重试及行触发器单事务膨胀问题，将 88 万行单事务切流耗时从预计 >2 小时压至 **`18 秒`**。
+- **CPU 算力下的召回与延迟权衡**：压测定位本地 `bge-reranker` 的批处理延迟拐点，落地 Weighted RRF + Top-8 头部精排 + 置信度门控跳过，跳过 **`51.2%`** 高置信请求，将 CPU 精排 P50 从 `4.7s` 压至 **`140 ms`**，盲测集达到 **`Recall@20 = 1.000`、`MRR@5 = 0.958`**。
+- **工程细节与交付护栏**：落地三策略时效检索、双路文档折叠、真 Token 级 SSE 流式输出与确定性引用校验，排查修复了中文正则 `\b` 脱敏失效、同文档多块误去重及装饰器漏转发等边界缺陷。
+
+### 3. `dx` — 实时资讯聚合与复盘分析终端
+> **技术栈**：`Rust (Axum)` · `TypeScript` · `PostgreSQL` · `内嵌 SPA`
+
+面向个人日常使用的全栈资讯采集与盘后复盘应用，调用上述知识平台做异步语义增强。
+
+- **轻量事件流采集**：用 PostgreSQL 事务性 Outbox + `LISTEN/NOTIFY` + 分布式租约与内容哈希去重实现增量采集推送，在单机规模下省去额外消息队列的部署与一致性维护成本。
+- **规则与模型解耦降级**：主复盘流程依赖确定性规则与本地预物化数据，语义增强完全异步执行；上游检索或模型服务异常时自动优雅降级，不影响日常复盘使用。
+- **查询性能与轻量交付**：采用两阶段 SQL + 内联摘要列避开大体积 JSONB TOAST 解压，结合 `tokio::join!` 并发查询与版本化内存缓存实现毫秒级看板加载；前端资源直接内嵌进单一二进制文件部署。
+
+---
+
+## 教育背景
+
+- **杭州电子科技大学** · 网络工程（本科）· `2014 – 2018`
