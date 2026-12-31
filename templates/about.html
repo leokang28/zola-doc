@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+{{ super() }}
+{% if section.description %}
+<meta name="description" content="{{ section.description }}">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="geek-resume post-content">
+  <header class="resume-terminal">
+    <div class="resume-terminal-bar" aria-hidden="true">
+      <span class="term-dot term-dot-r"></span>
+      <span class="term-dot term-dot-y"></span>
+      <span class="term-dot term-dot-g"></span>
+      <span class="term-path">ksleo@archlinux:~/resume</span>
+      <button type="button" class="resume-print-btn" onclick="window.print()" title="打印或另存为 PDF">
+        $ print --pdf
+      </button>
+    </div>
+
+    <div class="resume-terminal-body">
+      <p class="resume-cmd"><span class="term-prompt">$</span> whoami --verbose</p>
+      <div class="resume-identity">
+        <h1 class="resume-name">{{ section.extra.name | default(value="康胜利") }} <span class="resume-handle">@{{ section.extra.handle | default(value="ksleo") }}</span></h1>
+        <p class="resume-role">{{ section.extra.role | default(value="Software Engineer · Full-Stack & Systems") }}</p>
+      </div>
+      {% if section.extra.tagline %}
+      <p class="resume-tagline">{{ section.extra.tagline }}</p>
+      {% endif %}
+
+      <div class="resume-meta-grid">
+        {% if section.extra.experience %}
+        <span class="resume-chip"><strong>EXP</strong> {{ section.extra.experience }}</span>
+        {% endif %}
+        {% if section.extra.education %}
+        <span class="resume-chip"><strong>EDU</strong> {{ section.extra.education }}</span>
+        {% endif %}
+        {% if section.extra.env %}
+        <span class="resume-chip"><strong>ENV</strong> {{ section.extra.env }}</span>
+        {% endif %}
+        {% if section.extra.email %}
+        <a class="resume-chip resume-chip-link" href="mailto:{{ section.extra.email }}"><strong>MAIL</strong> {{ section.extra.email }}</a>
+        {% endif %}
+        {% if section.extra.github %}
+        <a class="resume-chip resume-chip-link" href="{{ section.extra.github }}" target="_blank" rel="noopener noreferrer"><strong>GIT</strong> github.com/leokang28</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="resume-body">
+    {{ section.content | safe }}
+  </div>
+</article>
+
+<script>
+  (function () {
+    document.querySelectorAll(".geek-resume table").forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains("table-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  })();
+</script>
+{% endblock %}
