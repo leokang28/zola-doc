@@ -55,8 +55,6 @@ github = "https://github.com/leokang28"
 
 ## 个人工程项目
 
-> 业余持续探索并落地到实际日常使用的全栈与后端工程项目，涵盖全文检索、混合 RAG 与实时资讯分析三个递进场景（技术复盘见本站 [Archive](/archive) 与 [#Troubleshooting](/tags/troubleshooting/)）。
-
 ### 1. `search-engine-rs` — 通用全文检索服务
 > **技术栈**：`Rust` · `Tokio / Hyper` · `PostgreSQL 18` · `Tantivy 0.27` · `原生 SPA` · `Prometheus`
 
